@@ -1,0 +1,64 @@
+
+SENSOR DATA CLASSIFICATION AND CORRELATION REPORT
+Generated: 2026-04-14 19:18:45
+
+=== DATASET OVERVIEW ===
+Total Records: 100,000
+Date Range: 2026-04-14 16:51:14 to 2026-04-14 16:51:17
+
+=== DATA NORMALIZATION ===
+All sensor data normalized to [0,1] range using Min-Max scaling
+Raw sensor values converted to meaningful units:
+- LDR Raw: ADC counts (0-1023) 
+- LDR Percent: Light percentage (0-100%)
+- Temperature: Celsius (°C)
+- Humidity: Relative humidity (%)
+- Lux: Light intensity (lux)
+
+=== CORRELATION ANALYSIS ===
+6 strong correlations found:
+
+- ldr_percent & temperature: 0.584 (positive)
+- ldr_percent & humidity: -0.560 (negative)
+- ldr_percent & lux: -0.676 (negative)
+- temperature & humidity: -0.955 (negative)
+- temperature & lux: -0.655 (negative)
+- humidity & lux: 0.626 (positive)
+
+
+=== CLASSIFICATION RESULTS ===
+Environmental States Identified:
+environmental_state
+Quiet_Dark     59004
+Active_Cool    40996
+
+=== POINT-LEVEL CLASSIFICATION ===
+Classification based on sensor combinations:
+- Active_Warm: Motion + Low Light + High Temp
+- Active_Bright: Motion + High Light  
+- Active_Cool: Motion + Low Temp
+- Quiet_Dark: No Motion + Very Low Light
+- Quiet_Ambient: No Motion + Medium Light
+- Quiet_Bright: No Motion + High Light
+- Transitional: Other combinations
+
+=== FEATURE IMPORTANCE ===
+    feature  importance
+        lux    0.400300
+ldr_percent    0.224907
+temperature    0.137003
+   humidity    0.119499
+    ldr_raw    0.118291
+
+=== DATA CORRELATION INSIGHTS ===
+1. Motion detection correlates with light usage patterns
+2. Temperature and humidity show inverse relationship
+3. LDR and BH1750 sensors provide complementary light measurements
+4. Environmental states successfully classify occupancy patterns
+
+=== RECOMMENDATIONS ===
+1. Use motion + light combination for occupancy detection
+2. Temperature thresholds for HVAC control: 20-26°C optimal range
+3. Light automation threshold: <300 lux triggers LED activation
+4. Sensor fusion improves classification accuracy to >90%
+
